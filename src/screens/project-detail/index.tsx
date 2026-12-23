@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { View, ActivityIndicator, ScrollView, Text } from "react-native";
 import { SafeAreaView } from "react-native-safe-area-context";
-import { useLocalSearchParams, useRouter } from "expo-router";
+import { useLocalSearchParams } from "expo-router";
 import {
   ExternalLink,
   FullScreenSlideshow,
@@ -15,6 +15,7 @@ import {
   ThemeText,
 } from "@/components";
 import { useAsync } from "@/hooks";
+import useGoBack from "@/hooks/use-go-back";
 import { getProjects } from "@/services";
 import { findProject, snapshotProjects } from "@/content";
 import { useTheme } from "@/context";
@@ -88,7 +89,7 @@ function ToolRow({ tool, first }: { tool: string; first: boolean }) {
 }
 
 function ProjectDetailScreen() {
-  const router = useRouter();
+  const onBack = useGoBack();
   const { slug } = useLocalSearchParams<{ slug: string }>();
   const { theme } = useTheme();
   const {
@@ -99,12 +100,6 @@ function ProjectDetailScreen() {
   const project = findProject(projects, slug);
   const [modalVisible, setModalVisible] = useState(false);
   const [activeIndex, setActiveIndex] = useState(0);
-
-  function onBack() {
-    // A deep link opens this screen with no history, so "back" goes Home.
-    if (router.canGoBack()) router.back();
-    else router.replace("/");
-  }
 
   function openModal(img: string) {
     if (!project) return;

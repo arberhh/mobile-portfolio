@@ -27,7 +27,7 @@ src/
   screens/                # one folder per screen (projects=Home, project-detail, user=Profile, not-found)
   components/             # shared presentational components
   context/                # ThemeProvider / ThemeScope (light/dark theme state)
-  hooks/                  # useAppFonts, useAsync, useSystemThemeSync
+  hooks/                  # useAppFonts, useAsync, useGoBack, useSystemThemeSync
   services/               # data layer: supabase-service, github-service
   content/                # build-time content snapshot (snapshot.json) + accessors
   util/                   # Supabase client (supabase/), slugify

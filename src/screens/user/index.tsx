@@ -4,7 +4,6 @@ import { Image } from "expo-image";
 import { SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 import { StatusBar } from "expo-status-bar";
 import { LinearGradient } from "expo-linear-gradient";
-import { useRouter } from "expo-router";
 
 import {
   ContactLinks,
@@ -20,6 +19,7 @@ import {
   ThemeText,
 } from "@/components";
 import { useAsync } from "@/hooks";
+import useGoBack from "@/hooks/use-go-back";
 import { getProfile } from "@/services";
 import { snapshotProfile } from "@/content";
 import { ThemeScope, useTheme } from "@/context";
@@ -80,7 +80,7 @@ function ProfileCard({ user, raised }: { user: Profile; raised: boolean }) {
 }
 
 function User() {
-  const router = useRouter();
+  const onBack = useGoBack();
   const insets = useSafeAreaInsets();
   const { theme } = useTheme();
   const {
@@ -89,11 +89,6 @@ function User() {
     error,
   } = useAsync<Profile | null>(getProfile, snapshotProfile, snapshotProfile !== null);
   const showingContent = error === "" && !!user;
-
-  function onBack() {
-    if (router.canGoBack()) router.back();
-    else router.replace("/");
-  }
 
   return (
     <SafeAreaView
