@@ -1,9 +1,8 @@
 import { Image } from "expo-image";
 import { fetchRows, slugify } from "@/util";
+// Shared with scripts/snapshot-content.mjs, so both read the same shape.
+import queries from "@/content/queries.json";
 import { Database, Domain, Profile, Project } from "@/types";
-
-// Also used by scripts/snapshot-content.mjs, keep the two in sync.
-const DOMAINS_SELECT = "*,project_domains(domains(id,title,icon))";
 
 function prefetchImages(urls: string[]) {
   const validUrls = urls.filter((url) => url !== "");
@@ -61,7 +60,7 @@ function parseProjects(rows: ProjectRowWithDomains[] | null): Project[] {
 
 async function getProjects(): Promise<Project[]> {
   const rows = await runQuery(
-    fetchRows<ProjectRowWithDomains[]>(`projects?select=${DOMAINS_SELECT}&order=created_at.desc`),
+    fetchRows<ProjectRowWithDomains[]>(queries.projects),
     "There was an issue with fetching the projects, please try again later!",
   );
   const projects = parseProjects(rows);
@@ -72,10 +71,7 @@ async function getProjects(): Promise<Project[]> {
 async function getProfile(): Promise<Profile> {
   const fallbackMessage =
     "There was an issue with fetching the developer profile, please try again later!";
-  const [profile] = await runQuery(
-    fetchRows<Profile[]>("profile?select=*&limit=1"),
-    fallbackMessage,
-  );
+  const [profile] = await runQuery(fetchRows<Profile[]>(queries.profile), fallbackMessage);
   if (!profile) throw new Error(fallbackMessage);
   return profile;
 }

@@ -84,7 +84,7 @@ React Native's platform-extension resolution (`.web.tsx`) is used instead of sca
 
 Icons are inline SVG (`src/components/icon`), so they render the same on the server and the client and are already in the static HTML. On web, fonts don't gate rendering either (`useAppFonts` is always true there, so `app/_layout.tsx` only shows a spinner on native), so the static HTML contains the real page. Web fonts are `@font-face` rules (`WEB_FONT_CSS`) with `font-display: swap`, using the same family names as native, so styles don't change per platform.
 
-`app/+html.tsx` also adds the site-wide meta tags (theme colour per scheme, Open Graph site name, Twitter card) and the Google Analytics tag. `scripts/postexport-web.mjs` runs after the export: it copies the not-found page to `404.html`, removes router files that are useless on a static host (`_sitemap.html`, the unfilled `project/[slug].html`), and writes `sitemap.xml` and `robots.txt` from the snapshot.
+`app/+html.tsx` also adds the site-wide meta tags (theme colour per scheme, Open Graph site name, Twitter card) and the Google Analytics tag. `scripts/postexport-web.mjs` runs after the export: it copies the not-found page to `404.html`, removes router files that are useless on a static host (`_sitemap.html`, the unfilled `project/[slug].html`), and writes `sitemap.xml` (from the exported project pages) and `robots.txt`.
 
 ### First paint and motion
 
