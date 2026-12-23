@@ -46,6 +46,8 @@ updates:
         update-types: ["version-update:semver-major", "version-update:semver-minor"]
       - dependency-name: "react-native-svg"
         update-types: ["version-update:semver-major", "version-update:semver-minor"]
+      - dependency-name: "react-native-web"
+        update-types: ["version-update:semver-major", "version-update:semver-minor"]
       - dependency-name: "react-native-worklets"
         update-types: ["version-update:semver-major", "version-update:semver-minor"]
       # React has to match the renderer built into react-native exactly.
