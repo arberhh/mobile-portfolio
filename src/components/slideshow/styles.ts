@@ -22,6 +22,17 @@ const styles = StyleSheet.create({
     height: 6,
     width: 6,
   },
+  // Web's dots: the button around each one is 24 wide, the smallest target
+  // WCAG 2.2 allows, and as tall as the arrows. The native library sizes its own.
+  dotTarget: {
+    alignItems: "center",
+    height: NAV_BUTTON_SIZE,
+    justifyContent: "center",
+    width: 24,
+  },
+  dotTargets: {
+    flexDirection: "row",
+  },
   dots: {
     alignItems: "center",
     flexDirection: "row",
