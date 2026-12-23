@@ -8,7 +8,8 @@
     "userInterfaceStyle": "automatic",
     "assetBundlePatterns": ["**/*"],
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.arberh.ArberPortofolio"
     },
     "android": {
       "adaptiveIcon": {
@@ -37,7 +38,12 @@
       "url": "https://u.expo.dev/19f7580b-c0e5-44e3-a264-8bb2b365cae8"
     },
     "plugins": [
-      ["expo-router", { "origin": "https://arberhh.github.io/mobile-portfolio" }],
+      [
+        "expo-router",
+        {
+          "origin": "https://arberhh.github.io/mobile-portfolio"
+        }
+      ],
       "expo-font",
       "expo-status-bar",
       [
@@ -49,7 +55,14 @@
         }
       ],
       "expo-image",
-      ["expo-build-properties", { "ios": { "enableSceneSupport": true } }]
+      [
+        "expo-build-properties",
+        {
+          "ios": {
+            "enableSceneSupport": true
+          }
+        }
+      ]
     ],
     "scheme": "arberportfolio"
   }
