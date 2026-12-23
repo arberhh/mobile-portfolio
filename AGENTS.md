@@ -14,7 +14,7 @@
 
 - Projects and the profile change only through SQL migrations in `supabase/migrations/`. The Supabase GitHub integration applies them when a PR merges, and there's no manual `db push`.
 - Before the PR merges, upload any image a migration references with `supabase storage cp --experimental --linked`.
-  - Card banners are 1200×450 PNGs.
+  - Card banners are 1200×450 JPEGs (they're also the page's `og:image`). Screenshots are WebP, at most 1440 px tall. Keep a PNG only when it's smaller.
   - Give a replaced image a new file name, because the CDN keeps serving the old file.
 - Home sorts projects by `created_at`, newest first. After changing content, run `npm run snapshot` and commit the result.
 - Text in `profile.about_me` can contain `[label](url)` links.
