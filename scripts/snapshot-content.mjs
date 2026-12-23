@@ -43,11 +43,10 @@ async function get(path) {
   return response.json();
 }
 
-// Same select as src/services/supabase-service (DOMAINS_SELECT).
-const projects = await get(
-  "projects?select=*,project_domains(domains(id,title,icon))&order=created_at.desc",
-);
-const [profile] = await get("profile?select=*&limit=1");
+// The same queries the app runs (src/services/supabase-service).
+const queries = JSON.parse(readFileSync(join(root, "src/content/queries.json"), "utf8"));
+const projects = await get(queries.projects);
+const [profile] = await get(queries.profile);
 
 writeFileSync(outFile, `${JSON.stringify({ projects, profile: profile ?? null }, null, 2)}\n`);
 console.log(`snapshot-content: wrote ${projects.length} projects to src/content/snapshot.json`);
