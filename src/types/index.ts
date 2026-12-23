@@ -45,7 +45,7 @@ interface Project {
   long_description: string;
   tools_technologies: string[];
   non_technical_contributions: string[];
-  techical_contributions: string[];
+  technical_contributions: string[];
   github: string;
   app_store_url: string;
   play_store_url: string;
