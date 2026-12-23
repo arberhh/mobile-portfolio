@@ -10,10 +10,10 @@ afterEach(() => {
 });
 
 describe("useAsync", () => {
-  it("starts loading with the initial value and no error", () => {
+  it("starts loading with the initial value and no error", async () => {
     const fetcher = jest.fn(() => new Promise<string>(() => {}));
 
-    const { result } = renderHook(() => useAsync(fetcher, "initial"));
+    const { result } = await renderHook(() => useAsync(fetcher, "initial"));
 
     expect(result.current).toEqual({
       data: "initial",
@@ -25,7 +25,7 @@ describe("useAsync", () => {
   it("resolves into data with loading turned off", async () => {
     const fetcher = jest.fn(() => Promise.resolve("fetched"));
 
-    const { result } = renderHook(() => useAsync(fetcher, "initial"));
+    const { result } = await renderHook(() => useAsync(fetcher, "initial"));
 
     await waitFor(() => expect(result.current.loading).toBe(false));
 
@@ -36,7 +36,7 @@ describe("useAsync", () => {
   it("captures a rejection's message, keeps the initial data, and logs it", async () => {
     const fetcher = jest.fn(() => Promise.reject(new Error("boom")));
 
-    const { result } = renderHook(() => useAsync(fetcher, "initial"));
+    const { result } = await renderHook(() => useAsync(fetcher, "initial"));
 
     await waitFor(() => expect(result.current.loading).toBe(false));
 
@@ -45,10 +45,10 @@ describe("useAsync", () => {
     expect(console.error).toHaveBeenCalled();
   });
 
-  it("shows snapshot data straight away while it refreshes", () => {
+  it("shows snapshot data straight away while it refreshes", async () => {
     const fetcher = jest.fn(() => new Promise<string>(() => {}));
 
-    const { result } = renderHook(() => useAsync(fetcher, "snapshot", true));
+    const { result } = await renderHook(() => useAsync(fetcher, "snapshot", true));
 
     expect(result.current).toEqual({ data: "snapshot", loading: true, error: "" });
   });
@@ -56,7 +56,7 @@ describe("useAsync", () => {
   it("keeps snapshot data without an error when the refresh fails", async () => {
     const fetcher = jest.fn(() => Promise.reject(new Error("boom")));
 
-    const { result } = renderHook(() => useAsync(fetcher, "snapshot", true));
+    const { result } = await renderHook(() => useAsync(fetcher, "snapshot", true));
 
     await waitFor(() => expect(fetcher).toHaveBeenCalled());
     await waitFor(() => expect(console.error).toHaveBeenCalled());
@@ -67,7 +67,7 @@ describe("useAsync", () => {
   it("re-fetches when the fetcher reference changes", async () => {
     const fetcher = jest.fn(() => Promise.resolve("first"));
 
-    const { result, rerender } = renderHook(
+    const { result, rerender } = await renderHook(
       ({ fn }: { fn: () => Promise<string> }) => useAsync(fn, "initial"),
       { initialProps: { fn: fetcher } },
     );
@@ -75,7 +75,7 @@ describe("useAsync", () => {
     await waitFor(() => expect(result.current.data).toBe("first"));
 
     const nextFetcher = jest.fn(() => Promise.resolve("second"));
-    rerender({ fn: nextFetcher });
+    await rerender({ fn: nextFetcher });
 
     await waitFor(() => expect(result.current.data).toBe("second"));
     expect(nextFetcher).toHaveBeenCalledTimes(1);

@@ -27,8 +27,8 @@ const METRICS = {
   insets: { top: 0, right: 0, bottom: 0, left: 0 },
 };
 
-function renderScreen() {
-  render(
+async function renderScreen() {
+  await render(
     <SafeAreaProvider initialMetrics={METRICS}>
       <ThemeProvider>
         <ProjectDetailScreen />
@@ -42,7 +42,7 @@ describe("a project that isn't in the snapshot", () => {
     let resolve: (projects: Project[]) => void = () => {};
     mockGetProjects.mockReturnValue(new Promise<Project[]>((r) => (resolve = r)));
 
-    renderScreen();
+    await renderScreen();
     expect(screen.queryByText(NOT_FOUND)).toBeNull();
 
     resolve([{ ...snapshotProjects[0], slug: "brand-new", title: "Brand New", images: [] }]);
@@ -52,7 +52,7 @@ describe("a project that isn't in the snapshot", () => {
   it("says it doesn't exist once the refresh comes back without it", async () => {
     mockGetProjects.mockResolvedValue(snapshotProjects);
 
-    renderScreen();
+    await renderScreen();
 
     expect(await screen.findByText(NOT_FOUND)).toBeTruthy();
   });
