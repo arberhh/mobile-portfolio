@@ -1,6 +1,6 @@
 # mobile-portfolio
 
-[![CI](https://github.com/arberhh/mobile-portfolio/actions/workflows/ci.yml/badge.svg)](https://github.com/arberhh/mobile-portfolio/actions/workflows/ci.yml)
+[![Release](https://github.com/arberhh/mobile-portfolio/actions/workflows/release.yml/badge.svg)](https://github.com/arberhh/mobile-portfolio/actions/workflows/release.yml)
 [![CodeQL](https://github.com/arberhh/mobile-portfolio/actions/workflows/codeql.yml/badge.svg)](https://github.com/arberhh/mobile-portfolio/actions/workflows/codeql.yml)
 
 📱 My portfolio as a software engineer, built with Expo for iOS, Android, and web: case studies across mobile, web and back end, covering the production and personal projects I've worked on.

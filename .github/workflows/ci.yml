@@ -3,8 +3,11 @@ name: CI
 on:
   pull_request:
     branches: [main]
-  push:
-    branches: [main]
+  # The deploy workflows call this one, so nothing ships from a red main.
+  workflow_call:
+
+permissions:
+  contents: read
 
 jobs:
   checks:
@@ -35,7 +38,7 @@ jobs:
         run: npm run test -- --ci
 
       - name: Web build
-        run: npx expo export --platform web
+        run: npx expo export --platform web && node scripts/postexport-web.mjs
 
       - name: Dead code / unused exports / unused deps
         run: npm run deadcode
