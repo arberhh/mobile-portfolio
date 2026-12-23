@@ -4,22 +4,13 @@ import { getContributions } from "@/services";
 import { useAsync } from "@/hooks";
 import { useTheme } from "@/context";
 import { cardElevation } from "@/themes";
-import { Contributions, ContributionDay } from "@/types";
+import { Contributions } from "@/types";
 import SectionHeading from "../section-heading";
-import { DAYS, Level, LEVEL_COLORS } from "./constants";
+import { LEVEL_COLORS } from "./constants";
 import FillGrid from "./fill-grid";
 import RollingTotal from "./rolling-total";
 import styles from "./styles";
-
-function toWeeks(days: ContributionDay[]): Level[][] {
-  if (days.length === 0) return [];
-  // Pad the first week so every column starts on a Sunday, like GitHub's grid.
-  const leading = new Date(`${days[0].date}T00:00:00Z`).getUTCDay();
-  const padded: Level[] = [...Array(leading).fill(null), ...days.map((day) => day.level)];
-  const weeks: Level[][] = [];
-  for (let i = 0; i < padded.length; i += DAYS) weeks.push(padded.slice(i, i + DAYS));
-  return weeks;
-}
+import { toWeeks } from "./to-weeks";
 
 const fetchNothing = () => Promise.resolve<Contributions | null>(null);
 
