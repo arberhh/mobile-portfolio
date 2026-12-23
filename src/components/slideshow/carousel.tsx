@@ -2,7 +2,11 @@ import React, { useCallback, useRef } from "react";
 import { Pressable, View } from "react-native";
 import { Image } from "expo-image";
 import { Carousel, Pagination } from "react-native-reanimated-carousel";
-import type { CarouselRef, CarouselRenderItemInfo } from "react-native-reanimated-carousel";
+import type {
+  CarouselPanGesture,
+  CarouselRef,
+  CarouselRenderItemInfo,
+} from "react-native-reanimated-carousel";
 import Animated, {
   Extrapolation,
   interpolate,
@@ -64,6 +68,11 @@ export interface SlideshowCarouselProps {
   initialIndex?: number;
 }
 
+// Only take over sideways drags, so an up or down drag scrolls the page.
+function configurePanGesture(gesture: CarouselPanGesture) {
+  gesture.activeOffsetX([-10, 10]).failOffsetY([-10, 10]);
+}
+
 function SlideshowCarousel({
   images,
   title,
@@ -121,6 +130,7 @@ function SlideshowCarousel({
           defaultIndex={initialIndex}
           progress={progress}
           layout={{ type: "parallax", offset: 0, scale: 1, adjacentScale: 0.92 }}
+          onConfigurePanGesture={configurePanGesture}
           renderItem={renderItem}
         />
       </View>
