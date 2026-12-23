@@ -27,7 +27,7 @@ src/
   screens/                # one folder per screen (projects=Home, project-detail, user=Profile, not-found)
   components/             # shared presentational components
   context/                # ThemeProvider / ThemeScope (light/dark theme state)
-  hooks/                  # useAppFonts, useAsync, useSystemThemeSync
+  hooks/                  # useAppFonts, useAsync, useGoBack, useSystemThemeSync
   services/               # data layer: supabase-service, github-service
   content/                # build-time content snapshot (snapshot.json) + accessors
   util/                   # Supabase client (supabase/), slugify
@@ -85,7 +85,7 @@ React Native's platform-extension resolution (`.web.tsx`) is used instead of sca
 
 Icons are inline SVG (`src/components/icon`), so they render the same on the server and the client and are already in the static HTML. On web, fonts don't gate rendering either (`useAppFonts` is always true there, so `app/_layout.tsx` only shows a spinner on native), so the static HTML contains the real page. Web fonts are `@font-face` rules (`WEB_FONT_CSS`) with `font-display: swap`, using the same family names as native, so styles don't change per platform.
 
-`app/+html.tsx` also adds the site-wide meta tags (theme colour per scheme, Open Graph site name, Twitter card) and the Google Analytics tag. `scripts/postexport-web.mjs` runs after the export: it copies the not-found page to `404.html`, removes router files that are useless on a static host (`_sitemap.html`, the unfilled `project/[slug].html`), and writes `sitemap.xml` and `robots.txt` from the snapshot.
+`app/+html.tsx` also adds the site-wide meta tags (theme colour per scheme, Open Graph site name, Twitter card) and the Google Analytics tag. `scripts/postexport-web.mjs` runs after the export: it copies the not-found page to `404.html`, removes router files that are useless on a static host (`_sitemap.html`, the unfilled `project/[slug].html`), and writes `sitemap.xml` (from the exported project pages) and `robots.txt`.
 
 ### First paint and motion
 
@@ -93,7 +93,7 @@ The exported HTML is always dark. `app/+html.tsx` runs a tiny inline script befo
 
 ## Theming
 
-`src/context/index.tsx` implements a `ThemeProvider` backed by `useReducer` with a single `TOGGLE_THEME` action, defaulting to dark (`darkState`). `useSystemThemeSync` (`src/hooks/use-system-theme-sync`) is invoked once, from `AppStack` in `app/_layout.tsx`, so it runs on whichever route opens first: it matches the OS scheme once after mount, then listens to `Appearance.addChangeListener` and toggles when the OS setting changes. The header's `ThemeToggle` flips the theme manually, and a manual choice holds until the OS setting next changes. Theme values themselves (`src/themes/index.ts`) are plain color-token objects (`lightTheme`, `darkTheme`) consumed via `useTheme()`, alongside spacing, radius and card-elevation scales. `ThemeScope` re-provides the context with a given theme, which is how the intro, profile card and 404 windows stay navy on a light page. Raspberry is limited to a handful of roles, and every text pair passes WCAG AA.
+`src/context/index.tsx` implements a `ThemeProvider` that holds the current theme, starting dark, and a `toggleTheme` that flips it. `useSystemThemeSync` (`src/hooks/use-system-theme-sync`) is invoked once, from `AppStack` in `app/_layout.tsx`, so it runs on whichever route opens first: it matches the OS scheme once after mount, then listens to `Appearance.addChangeListener` and toggles when the OS setting changes. The header's `ThemeToggle` flips the theme manually, and a manual choice holds until the OS setting next changes. Theme values themselves (`src/themes/index.ts`) are plain color-token objects (`lightTheme`, `darkTheme`) consumed via `useTheme()`, alongside spacing, radius and card-elevation scales. `ThemeScope` re-provides the context with a given theme, which is how the intro, profile card and 404 windows stay navy on a light page. Raspberry is limited to a handful of roles, and every text pair passes WCAG AA.
 
 ## Backend (Supabase)
 

@@ -1,0 +1,4 @@
+{
+  "projects": "projects?select=*,project_domains(domains(id,title,icon))&order=created_at.desc",
+  "profile": "profile?select=*&limit=1"
+}
