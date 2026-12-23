@@ -72,19 +72,23 @@ function SlideshowCarousel({
       {images.length > 1 && (
         <View style={styles.navigation}>
           <NavButton side="left" onPress={() => goTo(index - 1)} />
-          <View style={styles.dots}>
+          <View style={styles.dotTargets}>
             {images.map((uri, i) => (
               <Pressable
                 key={uri}
                 onPress={() => goTo(i)}
                 accessibilityRole="button"
                 accessibilityLabel={`Show screenshot ${i + 1}`}
-                style={
-                  i === index
-                    ? [styles.activeDot, { backgroundColor: theme.color }]
-                    : [styles.dot, { backgroundColor: theme.dotInactive }]
-                }
-              />
+                style={styles.dotTarget}
+              >
+                <View
+                  style={
+                    i === index
+                      ? [styles.activeDot, { backgroundColor: theme.color }]
+                      : [styles.dot, { backgroundColor: theme.dotInactive }]
+                  }
+                />
+              </Pressable>
             ))}
           </View>
           <NavButton side="right" onPress={() => goTo(index + 1)} />
