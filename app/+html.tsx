@@ -8,9 +8,17 @@ import { darkTheme, lightTheme } from "@/themes";
 
 const GA_ID = "G-YV3EEXM80T";
 
+// Consent is denied up front, and there's no banner to grant it: Analytics
+// counts visits without setting cookies or storing anything on the device.
 const gaSnippet = `
 window.dataLayer = window.dataLayer || [];
 function gtag() { dataLayer.push(arguments); }
+gtag("consent", "default", {
+  ad_storage: "denied",
+  ad_user_data: "denied",
+  ad_personalization: "denied",
+  analytics_storage: "denied",
+});
 gtag("js", new Date());
 gtag("config", "${GA_ID}");
 `;
