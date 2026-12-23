@@ -12,7 +12,6 @@ const LOADING = "0,000";
 export default function RollingTotal({ value }: { value: number | null }) {
   const { theme } = useTheme();
   const shape = value === null ? LOADING : value.toLocaleString("en-US");
-  let digitIndex = 0;
 
   return (
     <View style={styles.total}>
@@ -20,7 +19,7 @@ export default function RollingTotal({ value }: { value: number | null }) {
         /\d/.test(char) ? (
           <RollingDigit
             key={i}
-            index={digitIndex++}
+            index={shape.slice(0, i).replace(/\D/g, "").length}
             digit={value === null ? null : Number(char)}
             color={theme.text}
           />
