@@ -24,6 +24,19 @@ async function runQuery<T>(query: Promise<T>, fallbackMessage: string): Promise<
   }
 }
 
+// Every screen asks for its data on mount, so they share one request per app
+// launch. A failed request isn't kept, so the next screen tries again.
+function oncePerLaunch<T>(fetcher: () => Promise<T>) {
+  let request: Promise<T> | null = null;
+  return () => {
+    request ??= fetcher().catch((error) => {
+      request = null;
+      throw error;
+    });
+    return request;
+  };
+}
+
 function withFlattenedDomains<T extends { project_domains: { domains: Domain }[] }>(project: T) {
   const { project_domains, ...rest } = project;
   return { ...rest, domains: project_domains.map((pd) => pd.domains) };
@@ -59,7 +72,7 @@ function parseProjects(rows: ProjectRowWithDomains[] | null): Project[] {
   return (rows ?? []).map(withFlattenedDomains).map(toProject);
 }
 
-async function getProjects(): Promise<Project[]> {
+async function fetchProjects(): Promise<Project[]> {
   const rows = await runQuery(
     fetchRows<ProjectRowWithDomains[]>(`projects?select=${DOMAINS_SELECT}&order=created_at.desc`),
     "There was an issue with fetching the projects, please try again later!",
@@ -69,7 +82,7 @@ async function getProjects(): Promise<Project[]> {
   return projects;
 }
 
-async function getProfile(): Promise<Profile> {
+async function fetchProfile(): Promise<Profile> {
   const fallbackMessage =
     "There was an issue with fetching the developer profile, please try again later!";
   const [profile] = await runQuery(
@@ -79,6 +92,9 @@ async function getProfile(): Promise<Profile> {
   if (!profile) throw new Error(fallbackMessage);
   return profile;
 }
+
+const getProjects = oncePerLaunch(fetchProjects);
+const getProfile = oncePerLaunch(fetchProfile);
 
 export { getProjects, getProfile, parseProjects };
 export type { ProjectRowWithDomains };

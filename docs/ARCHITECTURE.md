@@ -54,6 +54,7 @@ Path alias `@/*` (see `tsconfig.json`) maps to `src/*`, so imports read as `@/co
 
 1. `src/util/supabase/index.ts` exports `fetchRows(path)`, a GET to Supabase's REST API (`/rest/v1/<path>`) with the `EXPO_PUBLIC_SUPABASE_URL` / `EXPO_PUBLIC_SUPABASE_ANON_KEY` env vars, the same request `scripts/snapshot-content.mjs` makes. It reads the env vars per call, so importing it never throws when they're absent (e.g. CI building without secrets). There's no session — the app is read-only with no auth.
 2. `src/services/supabase-service` is the only place that talks to Supabase. It exposes `getProjects` (newest first by `created_at`) and `getProfile`, each of which:
+   - runs once per app launch: screens share the same request, and a failed one is retried by the next screen,
    - runs a PostgREST query through a shared `runQuery` helper that turns any failure (network, non-2xx, missing env) into a thrown `Error` with a user-facing fallback message,
    - flattens the `project_domains` join table into a plain `domains` array (`withFlattenedDomains`),
    - coerces nullable Postgres columns to safe defaults (`toProject`), deriving a `slug` from the title when none is stored (`src/util/slugify`, which mirrors the migration's backfill),
