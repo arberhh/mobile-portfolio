@@ -1,0 +1,29 @@
+name: Release
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+# One release at a time, so an older commit can't finish last and win.
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  ci:
+    uses: ./.github/workflows/ci.yml
+
+  web:
+    needs: ci
+    permissions:
+      contents: write
+    uses: ./.github/workflows/deploy-web.yml
+    secrets: inherit
+
+  eas-update:
+    needs: ci
+    uses: ./.github/workflows/eas-update-on-release.yml
+    secrets: inherit
