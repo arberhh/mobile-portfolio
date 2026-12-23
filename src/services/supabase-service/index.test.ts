@@ -1,4 +1,8 @@
-import { getProjects, getProfile } from "./index";
+type Service = typeof import("./index");
+
+// Loaded fresh for each test, because the module keeps its last request.
+let getProjects: Service["getProjects"];
+let getProfile: Service["getProfile"];
 
 const mockFetchRows = jest.fn();
 
@@ -58,6 +62,8 @@ const sparseProjectRow = {
 };
 
 beforeEach(() => {
+  jest.resetModules();
+  ({ getProjects, getProfile } = jest.requireActual<Service>("./index"));
   jest.clearAllMocks();
   jest.spyOn(console, "error").mockImplementation(() => {});
 });
@@ -136,6 +142,24 @@ describe("getProjects", () => {
     mockFetchRows.mockResolvedValue([]);
 
     await expect(getProjects()).resolves.toEqual([]);
+  });
+
+  it("shares one request between screens", async () => {
+    mockFetchRows.mockResolvedValue([projectRow]);
+
+    const [first, second] = await Promise.all([getProjects(), getProjects()]);
+    await getProjects();
+
+    expect(second).toBe(first);
+    expect(mockFetchRows).toHaveBeenCalledTimes(1);
+  });
+
+  it("tries again after a failed request", async () => {
+    mockFetchRows.mockRejectedValueOnce(new Error("offline"));
+    await expect(getProjects()).rejects.toThrow();
+
+    mockFetchRows.mockResolvedValue([projectRow]);
+    await expect(getProjects()).resolves.toHaveLength(1);
   });
 
   it("logs and throws a friendly message when the request fails", async () => {
