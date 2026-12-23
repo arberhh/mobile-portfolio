@@ -227,7 +227,7 @@ function ProjectDetailScreen() {
                 bracket="[product]"
               />
               <List
-                items={project.techical_contributions}
+                items={project.technical_contributions}
                 color={theme.textSecondary}
                 title="Contributions"
                 bracket="[tech]"

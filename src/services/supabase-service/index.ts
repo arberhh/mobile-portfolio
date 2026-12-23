@@ -44,7 +44,9 @@ function toProject(row: ProjectRow & { domains: Domain[] }): Project {
     long_description: row.long_description ?? "",
     tools_technologies: row.tools_technologies ?? [],
     non_technical_contributions: row.non_technical_contributions ?? [],
-    techical_contributions: row.techical_contributions ?? [],
+    // The column's name has a typo. Renaming it would empty this list in every
+    // app and page already out there, so it's corrected here instead.
+    technical_contributions: row.techical_contributions ?? [],
     github: row.github ?? "",
     app_store_url: row.app_store_url ?? "",
     play_store_url: row.play_store_url ?? "",
