@@ -3,11 +3,11 @@ import { act, renderHook } from "@testing-library/react-native";
 import { ThemeProvider, useTheme } from "@/context";
 import useSystemThemeSync from "./index";
 
-let changeSystemTheme: (colorScheme: ColorSchemeName) => void;
+let changeSystemTheme: (colorScheme: ColorSchemeName) => Promise<void>;
 
-function launch(systemTheme: ColorSchemeName) {
+async function launch(systemTheme: ColorSchemeName) {
   jest.spyOn(Appearance, "getColorScheme").mockReturnValue(systemTheme);
-  const { result } = renderHook(
+  const { result } = await renderHook(
     () => {
       useSystemThemeSync();
       return useTheme();
@@ -29,24 +29,28 @@ afterEach(() => {
 });
 
 describe("useSystemThemeSync", () => {
-  it.each(["light", "dark"] as const)("matches a %s system theme at launch", (systemTheme) => {
-    expect(launch(systemTheme).current.theme.theme).toBe(systemTheme);
-  });
+  it.each(["light", "dark"] as const)(
+    "matches a %s system theme at launch",
+    async (systemTheme) => {
+      const result = await launch(systemTheme);
+      expect(result.current.theme.theme).toBe(systemTheme);
+    },
+  );
 
-  it("keeps a manual choice until the system theme changes", () => {
-    const result = launch("light");
+  it("keeps a manual choice until the system theme changes", async () => {
+    const result = await launch("light");
 
-    act(() => result.current.toggleTheme());
+    await act(() => result.current.toggleTheme());
     expect(result.current.theme.theme).toBe("dark");
 
-    changeSystemTheme("light");
+    await changeSystemTheme("light");
     expect(result.current.theme.theme).toBe("light");
   });
 
-  it("ignores a change to the theme it already shows", () => {
-    const result = launch("dark");
+  it("ignores a change to the theme it already shows", async () => {
+    const result = await launch("dark");
 
-    changeSystemTheme("dark");
+    await changeSystemTheme("dark");
 
     expect(result.current.theme.theme).toBe("dark");
   });
