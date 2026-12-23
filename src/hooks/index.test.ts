@@ -45,12 +45,12 @@ describe("useAsync", () => {
     expect(console.error).toHaveBeenCalled();
   });
 
-  it("starts settled when given snapshot data", () => {
+  it("shows snapshot data straight away while it refreshes", () => {
     const fetcher = jest.fn(() => new Promise<string>(() => {}));
 
     const { result } = renderHook(() => useAsync(fetcher, "snapshot", true));
 
-    expect(result.current).toEqual({ data: "snapshot", loading: false, error: "" });
+    expect(result.current).toEqual({ data: "snapshot", loading: true, error: "" });
   });
 
   it("keeps snapshot data without an error when the refresh fails", async () => {
