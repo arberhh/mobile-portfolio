@@ -97,6 +97,10 @@ function Home() {
     router.push("/profile");
   }
 
+  function onArticlesPress() {
+    router.push("/articles");
+  }
+
   return (
     <SafeAreaView
       edges={["right", "bottom", "left"]}
@@ -110,7 +114,13 @@ function Home() {
         dataSet={{ headerBar: "" }}
         style={{ paddingTop: insets.top, backgroundColor: theme.heroBandStart }}
       >
-        <Header title="~/projects" leftIcon="account" onLeftPress={onLeftPress} transparent />
+        <Header
+          title="~/projects"
+          leftIcon="account"
+          onLeftPress={onLeftPress}
+          onArticlesPress={onArticlesPress}
+          transparent
+        />
       </View>
       {error !== "" ? (
         <View style={[commonStyles.flex, commonStyles.center, commonStyles.horizontalPadding]}>

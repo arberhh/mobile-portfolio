@@ -2,7 +2,7 @@ import { Image } from "expo-image";
 import { fetchRows, slugify } from "@/util";
 // Shared with scripts/snapshot-content.mjs, so both read the same shape.
 import queries from "@/content/queries.json";
-import { Database, Domain, Profile, Project } from "@/types";
+import { Article, Database, Domain, Profile, Project } from "@/types";
 
 function prefetchImages(urls: string[]) {
   const validUrls = urls.filter((url) => url !== "");
@@ -91,8 +91,18 @@ async function fetchProfile(): Promise<Profile> {
   return profile;
 }
 
+async function fetchArticles(): Promise<Article[]> {
+  const articles = await runQuery(
+    fetchRows<Article[]>(queries.articles),
+    "There was an issue with fetching the articles, please try again later!",
+  );
+  prefetchImages(articles.map((article) => article.banner_url));
+  return articles;
+}
+
 const getProjects = oncePerLaunch(fetchProjects);
 const getProfile = oncePerLaunch(fetchProfile);
+const getArticles = oncePerLaunch(fetchArticles);
 
-export { getProjects, getProfile, parseProjects };
+export { getArticles, getProjects, getProfile, parseProjects };
 export type { ProjectRowWithDomains };

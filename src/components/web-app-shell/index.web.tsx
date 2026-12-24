@@ -11,7 +11,7 @@ import styles from "./styles";
 
 interface SidebarLinkProps {
   label: string;
-  href: "/" | "/profile";
+  href: "/" | "/articles" | "/profile";
   focused: boolean;
   icon: IconName;
   focusedIcon: IconName;
@@ -72,6 +72,13 @@ function WebAppShell({ children }: Props) {
           focused={pathname === "/" || pathname.startsWith("/project/")}
           icon="home-outline"
           focusedIcon="home"
+        />
+        <SidebarLink
+          label="Articles"
+          href="/articles"
+          focused={pathname === "/articles"}
+          icon="document-text-outline"
+          focusedIcon="document-text"
         />
         <SidebarLink
           label="Profile"

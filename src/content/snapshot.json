@@ -482,5 +482,23 @@
     ],
     "headline": "Senior Software Engineer",
     "cv_url": null
-  }
+  },
+  "articles": [
+    {
+      "id": 2,
+      "title": "The same app in React Native, Expo Exact and NitroUI. Here's how they compare.",
+      "description": "built the same app in React Native, Expo Exact and NitroUI, then measured all three on a real iPhone\n\nNitroUI came out best overall. React Native was closer than most people think.",
+      "url": "https://x.com/AHaxhimusa/status/2135710908391342486",
+      "banner_url": "https://yqxldkqfpjnkmjcjuvgb.supabase.co/storage/v1/object/public/portofolio/articles/rn-expo-exact-nitroui.jpg",
+      "published_at": "2026-12-23"
+    },
+    {
+      "id": 1,
+      "title": "Old Arch → New Arch → Expo 55: upgrading a production React Native app",
+      "description": "Moving a production React Native app to the New Architecture, then to Expo 55.",
+      "url": "https://x.com/AHaxhimusa/status/2102740920789618892",
+      "banner_url": "https://yqxldkqfpjnkmjcjuvgb.supabase.co/storage/v1/object/public/portofolio/articles/new-arch-expo-55.png",
+      "published_at": "2026-09-23"
+    }
+  ]
 }

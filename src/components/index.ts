@@ -1,4 +1,5 @@
 import { Tech } from "./account";
+import Article from "./article";
 import ContactLinks from "./contact-links";
 import ContributionGraph from "./contribution-graph";
 import ExternalLink from "./external-link";
@@ -18,6 +19,7 @@ import TerminalWindow from "./terminal-window";
 import WebAppShell from "./web-app-shell";
 
 export {
+  Article,
   ContactLinks,
   ContributionGraph,
   ExternalLink,

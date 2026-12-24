@@ -1,4 +1,4 @@
 import { getContributions } from "./github-service";
-import { getProjects, getProfile, parseProjects } from "./supabase-service";
+import { getArticles, getProjects, getProfile, parseProjects } from "./supabase-service";
 
-export { getContributions, getProjects, getProfile, parseProjects };
+export { getArticles, getContributions, getProjects, getProfile, parseProjects };

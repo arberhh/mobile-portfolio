@@ -1,5 +1,5 @@
 import { parseProjects } from "@/services";
-import { Profile, Project } from "@/types";
+import { Article, Profile, Project } from "@/types";
 import type { ProjectRowWithDomains } from "@/services/supabase-service";
 import snapshot from "./snapshot.json";
 
@@ -9,9 +9,10 @@ const snapshotProjects: Project[] = parseProjects(
   snapshot.projects as unknown as ProjectRowWithDomains[],
 );
 const snapshotProfile = snapshot.profile as unknown as Profile | null;
+const snapshotArticles: Article[] = snapshot.articles;
 
 function findProject(projects: Project[], slug: string | undefined) {
   return projects.find((project) => project.slug === slug) ?? null;
 }
 
-export { snapshotProjects, snapshotProfile, findProject };
+export { snapshotArticles, snapshotProjects, snapshotProfile, findProject };
