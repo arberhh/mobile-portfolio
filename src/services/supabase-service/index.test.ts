@@ -3,6 +3,7 @@ type Service = typeof import("./index");
 // Loaded fresh for each test, because the module keeps its last request.
 let getProjects: Service["getProjects"];
 let getProfile: Service["getProfile"];
+let getArticles: Service["getArticles"];
 
 const mockFetchRows = jest.fn();
 
@@ -63,7 +64,7 @@ const sparseProjectRow = {
 
 beforeEach(() => {
   jest.resetModules();
-  ({ getProjects, getProfile } = jest.requireActual<Service>("./index"));
+  ({ getProjects, getProfile, getArticles } = jest.requireActual<Service>("./index"));
   jest.clearAllMocks();
   jest.spyOn(console, "error").mockImplementation(() => {});
 });
@@ -209,5 +210,32 @@ describe("getProfile", () => {
     await expect(getProfile()).rejects.toThrow(
       "There was an issue with fetching the developer profile, please try again later!",
     );
+  });
+});
+
+describe("getArticles", () => {
+  const articleRow = {
+    id: 1,
+    title: "Upgrading to Expo 55",
+    description: "Moving an app to the New Architecture.",
+    url: "https://x.com/arber/status/1",
+    banner_url: "https://example.com/article.png",
+    published_at: "2026-09-23",
+  };
+
+  it("returns the article rows, newest first", async () => {
+    mockFetchRows.mockResolvedValue([articleRow]);
+
+    await expect(getArticles()).resolves.toEqual([articleRow]);
+    expect(mockFetchRows).toHaveBeenCalledWith("articles?select=*&order=published_at.desc");
+  });
+
+  it("logs and throws a friendly message when the request fails", async () => {
+    mockFetchRows.mockRejectedValue(new Error("GET articles failed: 500"));
+
+    await expect(getArticles()).rejects.toThrow(
+      "There was an issue with fetching the articles, please try again later!",
+    );
+    expect(console.error).toHaveBeenCalled();
   });
 });

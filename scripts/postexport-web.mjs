@@ -30,7 +30,12 @@ rmSync(join(dist, "_sitemap.html"), { force: true });
 rmSync(join(dist, "project", "[slug].html"), { force: true });
 
 const projectPages = readdirSync(join(dist, "project")).filter((file) => file.endsWith(".html"));
-const paths = ["/", "/profile", ...projectPages.map((file) => `/project/${file.slice(0, -5)}`)];
+const paths = [
+  "/",
+  "/articles",
+  "/profile",
+  ...projectPages.map((file) => `/project/${file.slice(0, -5)}`),
+];
 
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">

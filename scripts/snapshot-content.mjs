@@ -1,4 +1,4 @@
-// Pulls the current projects + profile from Supabase into
+// Pulls the current projects, profile and articles from Supabase into
 // src/content/snapshot.json. The app renders from that snapshot first (it's
 // what static web export bakes into each page's HTML, and what native shows
 // instantly) and then refreshes from Supabase at runtime.
@@ -47,6 +47,12 @@ async function get(path) {
 const queries = JSON.parse(readFileSync(join(root, "src/content/queries.json"), "utf8"));
 const projects = await get(queries.projects);
 const [profile] = await get(queries.profile);
+const articles = await get(queries.articles);
 
-writeFileSync(outFile, `${JSON.stringify({ projects, profile: profile ?? null }, null, 2)}\n`);
-console.log(`snapshot-content: wrote ${projects.length} projects to src/content/snapshot.json`);
+writeFileSync(
+  outFile,
+  `${JSON.stringify({ projects, profile: profile ?? null, articles }, null, 2)}\n`,
+);
+console.log(
+  `snapshot-content: wrote ${projects.length} projects and ${articles.length} articles to src/content/snapshot.json`,
+);

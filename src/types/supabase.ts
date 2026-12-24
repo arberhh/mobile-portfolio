@@ -33,6 +33,33 @@ export type Database = {
   };
   public: {
     Tables: {
+      articles: {
+        Row: {
+          banner_url: string;
+          description: string;
+          id: number;
+          published_at: string;
+          title: string;
+          url: string;
+        };
+        Insert: {
+          banner_url: string;
+          description: string;
+          id?: number;
+          published_at: string;
+          title: string;
+          url: string;
+        };
+        Update: {
+          banner_url?: string;
+          description?: string;
+          id?: number;
+          published_at?: string;
+          title?: string;
+          url?: string;
+        };
+        Relationships: [];
+      };
       domains: {
         Row: {
           created_at: string;

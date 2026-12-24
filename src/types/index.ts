@@ -54,6 +54,8 @@ interface Project {
   domains: Domain[];
 }
 
+type Article = Database["public"]["Tables"]["articles"]["Row"];
+
 type Profile = Database["public"]["Tables"]["profile"]["Row"];
 
 interface FullScreenSlideshowProps {
@@ -83,6 +85,7 @@ interface ThemeTextProps {
 }
 
 export {
+  Article,
   Database,
   ContributionDay,
   Contributions,
